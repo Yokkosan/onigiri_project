@@ -1,0 +1,94 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+.title--style {
+    font-size: vars.$font-size-xxx-l;
+    font-weight: vars.$font-weight-800;
+    letter-spacing: vars.$font-size-x-s;
+    color: vars.$font-base-color;
+    position: relative;
+    display: block;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    line-height: 1.2;
+    text-align: center;
+    margin: 0 auto;
+    z-index: vars.$z-index-5;
+    
+    &::before {
+        content: "";
+        position: absolute;
+        top: -25px;
+        right: -20px;
+        width: 32px;
+        height: 32px;
+        background-image: 
+            radial-gradient(circle at 4px 4px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 12px 4px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 20px 4px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 28px 4px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 4px 12px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 12px 12px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 20px 12px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 28px 12px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 4px 20px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 12px 20px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 20px 20px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 28px 20px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 4px 28px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 12px 28px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 20px 28px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 28px 28px, #ff0000 2px, transparent 2px);
+        background-size: 32px 32px;
+        image-rendering: pixelated;
+        animation: pixelBounce 2s ease-in-out infinite;
+        z-index: 1;
+    }
+    
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        right: 50%;
+        transform: translateX(50%);
+        width: 8px;
+        height: 64px;
+        background-image: 
+            radial-gradient(circle at 4px 4px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 4px 12px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 4px 20px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 4px 28px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 4px 36px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 4px 44px, #000000 2px, transparent 2px),
+            radial-gradient(circle at 4px 52px, #ff0000 2px, transparent 2px),
+            radial-gradient(circle at 4px 60px, #000000 2px, transparent 2px);
+        background-size: 8px 64px;
+        image-rendering: pixelated;
+        animation: pixelGlow 1.5s ease-in-out infinite;
+    }
+}
+
+@keyframes pixelBounce {
+    0%, 100% { 
+        transform: translateY(0px) scale(1); 
+    }
+    25% { 
+        transform: translateY(-4px) scale(1.05); 
+    }
+    75% { 
+        transform: translateY(-2px) scale(0.95); 
+    }
+}
+
+@keyframes pixelGlow {
+    0%, 100% { 
+        opacity: 0.8;
+        filter: brightness(1);
+    }
+    50% { 
+        opacity: 1;
+        filter: brightness(1.2);
+    }
+}

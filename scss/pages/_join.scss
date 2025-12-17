@@ -1,0 +1,57 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+.join__container {
+    padding: 0 15px;
+}
+
+.join__title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+.join__text {
+    text-align: center;
+    font-size: vars.$font-size-l;
+    line-height: 1.8;
+    margin-bottom: 80px;
+    color: vars.$font-base-color;
+}
+
+.entry-form input,
+.entry-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 16px;
+}
+
+.entry-form button {
+  padding: 10px 0;
+  border: none;
+  border-radius: 4px;
+  background: #eca077;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.entry-form button:hover {
+  background: #d1865a;
+}
+
+.submit {
+    text-align: center;
+    margin: 0 auto;
+}
+.submit__plr {
+    padding: 1rem 3rem;
+}

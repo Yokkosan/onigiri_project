@@ -1,0 +1,84 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+#shop {
+    background: linear-gradient(360deg, #ffffff, #eca077, #eca077, #eca077);;
+}
+.wave-bg {
+    position: relative;
+    width: 100vw;
+}
+.wave-bg__front {
+    position: absolute;
+    z-index: vars.$z-index-5;
+    bottom: 0;
+    width: 100%;
+    height: 35vh;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDQwIDMyMCIgY2xhc3M9IndhdmUtYmdfX2Zyb250Ij48cGF0aCBmaWxsPSIjZWNhMDc3IiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0wLDE5MkwyNi43LDE3MC43QzUzLjMsMTQ5LDEwNywxMDcsMTYwLDEwMS4zQzIxMy4zLDk2LDI2NywxMjgsMzIwLDEyOEMzNzMuMywxMjgsNDI3LDk2LDQ4MCwxMTcuM0M1MzMuMywxMzksNTg3LDIxMyw2NDAsMjA4QzY5My4zLDIwMyw3NDcsMTE3LDgwMCw3NC43Qzg1My4zLDMyLDkwNywzMiw5NjAsNTMuM0MxMDEzLjMsNzUsMTA2NywxMTcsMTEyMCwxMTcuM0MxMTczLjMsMTE3LDEyMjcsNzUsMTI4MCw5NkMxMzMzLjMsMTE3LDEzODcsMjAzLDE0MTMsMjQ1LjNMMTQ0MCwyODhMMTQ0MCwzMjBMMTQxMy4zLDMyMEMxMzg2LjcsMzIwLDEzMzMsMzIwLDEyODAsMzIwQzEyMjYuNywzMjAsMTE3MywzMjAsMTEyMCwzMjBDMTA2Ni43LDMyMCwxMDEzLDMyMCw5NjAsMzIwQzkwNi43LDMyMCw4NTMsMzIwLDgwMCwzMjBDNzQ2LjcsMzIwLDY5MywzMjAsNjQwLDMyMEM1ODYuNywzMjAsNTMzLDMyMCw0ODAsMzIwQzQyNi43LDMyMCwzNzMsMzIwLDMyMCwzMjBDMjY2LjcsMzIwLDIxMywzMjAsMTYwLDMyMEMxMDYuNywzMjAsNTMsMzIwLDI3LDMyMEwwLDMyMFoiPjwvcGF0aD48L3N2Zz4=");
+    background-size: cover;
+    animation: parallax-image linear both;
+    animation-timeline: view();
+    animation-range: contain 0% exit 100%;
+}
+@keyframes parallax-image {
+  from {
+    translate: 0 -5vh;
+  }
+}
+/* 画像が足りない分を書き足し */
+.wave-bg__front::after {
+    content: "";
+    position: absolute;
+    bottom: -10vh;
+    width: 100%;
+    height: 10vh;
+    background-color: vars.$primary-color;
+}
+
+.wave-bg__back {
+    position: absolute;
+    z-index: vars.$z-index-4;
+    bottom: 0;
+    width: 100%;
+    height: 35vh;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDQwIDMyMCIgY2xhc3M9IndhdmUtYmdfX2JhY2siPjxwYXRoIGZpbGw9IiMyNzMwMzYiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTTAsMTI4TDI0LDEyMi43QzQ4LDExNyw5NiwxMDcsMTQ0LDEzMy4zQzE5MiwxNjAsMjQwLDIyNCwyODgsMjU2QzMzNiwyODgsMzg0LDI4OCw0MzIsMjUwLjdDNDgwLDIxMyw1MjgsMTM5LDU3NiwxMjIuN0M2MjQsMTA3LDY3MiwxNDksNzIwLDE2MEM3NjgsMTcxLDgxNiwxNDksODY0LDE2MEM5MTIsMTcxLDk2MCwyMTMsMTAwOCwxOTcuM0MxMDU2LDE4MSwxMTA0LDEwNywxMTUyLDg1LjNDMTIwMCw2NCwxMjQ4LDk2LDEyOTYsMTAxLjNDMTM0NCwxMDcsMTM5Miw4NSwxNDE2LDc0LjdMMTQ0MCw2NEwxNDQwLDMyMEwxNDE2LDMyMEMxMzkyLDMyMCwxMzQ0LDMyMCwxMjk2LDMyMEMxMjQ4LDMyMCwxMjAwLDMyMCwxMTUyLDMyMEMxMTA0LDMyMCwxMDU2LDMyMCwxMDA4LDMyMEM5NjAsMzIwLDkxMiwzMjAsODY0LDMyMEM4MTYsMzIwLDc2OCwzMjAsNzIwLDMyMEM2NzIsMzIwLDYyNCwzMjAsNTc2LDMyMEM1MjgsMzIwLDQ4MCwzMjAsNDMyLDMyMEMzODQsMzIwLDMzNiwzMjAsMjg4LDMyMEMyNDAsMzIwLDE5MiwzMjAsMTQ0LDMyMEM5NiwzMjAsNDgsMzIwLDI0LDMyMEwwLDMyMFoiPjwvcGF0aD48L3N2Zz4=");
+    background-size: cover;
+    animation: parallax-image-front linear both;
+    animation-timeline: view();
+    animation-range: contain 0% exit 100%;
+  }
+  @keyframes parallax-image-front {
+    to {
+      translate: 0 -13vh;
+    }
+}
+/* 画像が足りない分を書き足し */
+.wave-bg__back::after {
+    content: "";
+    position: absolute;
+    bottom: -20vh;
+    width: 100%;
+    height: 20vh;
+    background-color: vars.$primary-color;
+  }
+
+.sec-bg {
+    background-image: url(../img/bg_onigiri.png);
+    background-size: auto;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    background-color:rgba(255,255,255,0.9);
+    background-blend-mode:lighten;
+    animation: background-flow 20s linear infinite;
+}
+
+@keyframes background-flow {
+    0% {
+        background-position: -100px -100px;
+    }
+    100% {
+        background-position: 100px 100px;
+    }
+}

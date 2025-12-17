@@ -1,0 +1,110 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+html {
+    font-size: 62.5%;
+    height: -webkit-fill-available;
+}
+*, *:before, *:after {
+    box-sizing: border-box;
+}
+body {
+    margin: 0 auto;
+    -webkit-text-size-adjust: 100%;
+    height: auto;
+    min-height: 100vh;
+    font-size: vars.$font-size-base;
+    color: vars.$font-base-color;
+    font-family: vars.$dotgothic-16;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    background-color: vars.$base-color;
+}
+*img {
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+
+// 共通項目
+a {
+    color: vars.$font-base-color;
+    text-decoration: none;
+}
+li {
+    list-style: none;
+}
+section {
+    padding-top: vars.$pad100;
+    padding-bottom: vars.$pad100;
+}
+.wrapper {
+    max-width: vars.$wrapper-width;
+    width: 100%;
+    margin: 0 auto;
+}
+.b {
+    font-weight: bold;
+}
+
+.pt10 {
+    padding-top: vars.$pad10;
+}
+.p20 {
+    padding: vars.$mar20;
+}
+.mb10 {
+    margin-bottom: vars.$mar10;
+}
+.mb20 {
+    margin-bottom: vars.$mar20;
+}
+.mb40 {
+    margin-bottom: vars.$mar40;
+}
+.mb100 {
+    margin-bottom: vars.$mar100;
+}
+
+
+.link__btn {
+    margin-top: vars.$mar40;
+    padding-bottom: 3px; /* テキストと下線の間隔 */
+    background-image: linear-gradient(#da1313, #da1313);
+    background-repeat: no-repeat;
+    background-position: bottom right; /* 下線の初期位置 */
+    background-size: 0 1px; /* 下線のサイズ（横幅、高さ） */
+    transition: background-size 0.3s;
+}
+.link__btn:hover {
+    background-position: bottom left; /* 下線のホバー時位置 */
+    background-size: 100% 1px; /* 下線の横幅を100%にする */
+}
+
+// fadein-right
+.fadeIn_right {
+    opacity: 0;
+    transform: translate(50%, 0);
+}
+  .fadeIn_right.is-show {
+    transform: translate(0, 0);
+    opacity: 1;
+    transition: 1s;
+
+  }
+
+// fadein-left
+.fadeIn_left {
+    opacity: 0;
+    transform: translate(-50%, 0);
+    transition: 10s;
+}
+.fadeIn_left.is-show {
+    transform: translate(0, 0);
+    opacity: 1;
+    transition: 1s;
+
+}

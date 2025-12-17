@@ -1,0 +1,135 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+// ハンバーガーメニュー
+.header__menu {
+    display: vars.$display-sp;
+    padding-top: vars.$pad20;
+    padding-right: vars.$pad20;
+    width: 85px;
+    height: 85px;
+    margin-left: auto;
+    position: fixed;
+    z-index: vars.$z-index-8;
+    cursor: pointer;
+    top: 0;
+    right: 0;
+    @include mix.tab {
+        display: vars.$display-pc;
+    }
+}
+.header__menu-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: shake 1s infinite;
+    @keyframes shake {
+        0%, 100% {
+            transform: rotate(-10deg);
+        }
+        50% {
+            transform: rotate(10deg);
+        }
+    }
+}
+.header__menu::after {
+    content: "めにゅー";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-45%);
+    width: 100%;
+    font-size: vars.$font-size-l;
+}
+.header__menu.active::after {
+    content: "とじる";
+    left: 55%;
+}
+.header__menu-mask {
+    transform: translateY(100%);
+    transition: transform 1s;
+    /* 必ず display:block; も設定 */
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #F5DEB3;
+    z-index: vars.$z-index-6; /* 既存変数や適宜調整 */
+}
+.header__menu-mask.active {
+    transform: translateY(0%);
+}
+.navi {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 160px;
+    height: 100%;
+    z-index: vars.$z-index-7;
+    transform: translate(-50%, 60%);
+    opacity: 0;
+    pointer-events: none; // 非表示時はポインター無効
+    transition: 
+    transform 1s cubic-bezier(0.4,0,0.2,1),
+    opacity 0.4s ease; // アニメーションを追加
+    @include mix.tab {
+        display: block;
+        margin-left: auto;
+        width: 200px;
+        padding-top: 50vh;
+        transform: translateY(-20%);
+        opacity: 1;
+        position: initial;
+        pointer-events: auto;
+    }
+}
+.navi.active {
+    pointer-events: auto;
+    transform: translate(-50%, -20%);
+    opacity: 1;
+}
+.navi__container {
+    padding-left: vars.$pad0;
+}
+.navi__containerList {
+    font-size: vars.$font-size-l;
+    margin-bottom: vars.$mar50;
+}
+.navi__containerList:last-child {
+    margin-bottom: 0;
+}
+
+body.archive-page .header__menu,
+body.archive-page .header__menu-mask {
+  display: block;
+  opacity: 1; /* 必要に応じて */
+  pointer-events: auto; /* ポインター有効化 */
+}
+
+body.archive-page .navi {
+    @include mix.tab {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        width: 160px;
+        height: 100%;
+        z-index: vars.$z-index-7;
+        transform: translate(-50%, 60%);
+        opacity: 0;
+        pointer-events: none; // 非表示時はポインター無効
+        transition: 
+        transform 1s cubic-bezier(0.4,0,0.2,1),
+        opacity 0.4s ease; // アニメーションを追加
+    }
+}
+body.archive-page .navi.active {
+    @include mix.tab {
+        pointer-events: auto;
+        transform: translate(-50%, -20%);
+        opacity: 1;
+    }
+}

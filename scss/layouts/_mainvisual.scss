@@ -1,0 +1,211 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+
+.big-MV {
+    height: 100vh;
+}
+.flex-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.mainvisual {
+    padding-left: vars.$pad20;
+    @include mix.tab {
+        padding-top: 15vh;
+        padding-left: vars.$pad100;
+    }
+}
+.mainvisual__title {
+    font-size: vars.$font-size-spMv;
+    font-weight: vars.$font-weight-800;
+    letter-spacing: vars.$font-size-x-s;
+    color: vars.$font-base-color;
+    margin-top: 40vh;
+    @include mix.sp {
+        font-size: vars.$font-size-tabMv;
+        letter-spacing: 0.4rem;
+    }
+    @include mix.tab {
+        margin-top: 10vh;
+        font-size: vars.$font-size-pcMv;
+        letter-spacing: .5rem;
+        line-height: 1.2;
+    }
+}
+.mainvisual__title-block01 span:nth-child(1) {
+    font-size: 5rem;
+    @include mix.sp {
+        font-size: 10rem;
+    }
+    @include mix.tab {
+        font-size: 15rem;
+    }
+}
+.mainvisual__title-block02 span:nth-child(1) {
+    font-size: 5rem;
+    @include mix.sp {
+        font-size: 10rem;
+    }
+    @include mix.tab {
+        font-size: 15rem;
+    }
+}
+.mainvisual__title span:hover {
+    color: vars.$accent-color;
+}
+
+.scroll-down__container {
+    padding: 0;
+    height: 50vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    @include mix.tab {
+        height: 10vh;
+    }
+}
+.scroll-down__container-link:hover {
+    opacity: 0.7;
+}
+.scroll-down__container-link {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 150px;
+    height: 150px;
+    color: vars.$font-base-color;
+    font-family: vars.$dotgothic-16;
+    text-decoration: none;
+}
+.scroll-down__container-circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: rotate 20s linear infinite;
+}
+.scroll-down__container-circle span {
+    position: absolute;
+    left: 50%;
+    font-size: 16px;
+    transform-origin: 0 75px;
+}
+.scroll-down__container-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 50px;
+    transform: translate(-50%, -50%);
+    animation: scroll-down__container-arrow 3s infinite;
+}
+.scroll-down__container-arrow::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: 1px;
+    background-color: vars.$font-base-color;
+    transform: translateX(-50%);
+}
+.scroll-down__container-arrow::after {
+content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-bottom: 1px solid vars.$font-base-color;
+    transform: translateX(-50%) rotate(-45deg);
+}
+    @keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+    }
+    @keyframes scroll-down__container-arrow {
+    0% {
+        transform: translate(-50%, -50%) translateY(-10px);
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) translateY(10px);
+        opacity: 0;
+    }
+}
+
+.icon-rotation {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80px;
+    height: 80px;
+    transform: translate(-50%, -50%);
+}
+.icon-rotation__img {
+    width: 100%;
+    object-fit: cover;
+}
+.icon-rotation__item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    width: 70px;
+    animation: rotate 8s linear infinite;
+    @keyframes rotate {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+}
+.icon-rotation__item:nth-child(1) {
+    animation: rotate 8s linear infinite, flash1 6s infinite;
+    @keyframes flash1 {
+        0%, 16.66% {
+            opacity: 1;
+        }
+        16.67%, 100% {
+            opacity: 0;
+        }
+    }
+}
+.icon-rotation__item:nth-child(2) {
+    animation: rotate 8s linear infinite, flash2 6s infinite;
+    animation-delay: 0s, 2s;
+    @keyframes flash2 {
+        0%, 16.66% {
+            opacity: 1;
+        }
+        16.67%, 100% {
+            opacity: 0;
+        }
+    }
+}
+.icon-rotation__item:nth-child(3) {
+    animation: rotate 8s linear infinite, flash3 6s infinite;
+    animation-delay: 0s, 4s;
+    @keyframes flash3 {
+        0%, 16.66% {
+            opacity: 1;
+        }
+        16.67%, 100% {
+            opacity: 0;
+        }
+    }
+}

@@ -1,0 +1,135 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+#shop {
+    height: 155vh;
+    position: relative;
+    overflow: hidden; // はみ出したカードを非表示にする
+    @include mix.pc {
+        height: 175vh;
+    }
+}
+.shop__title {
+    margin-bottom: vars.$mar40;
+}
+.shop__text {
+    text-align: center;
+    font-size: vars.$font-size-l;
+    line-height: 1.8;
+    color: vars.$font-base-color;
+}
+
+.shop__text::after {
+    content: '↓おにぎりタップでスライドします。';
+    display: block;
+    @include mix.pc {
+        content: '↓おにぎりにカーソルを載せると詳細表示、クリックでスライドします。';
+    }
+}
+
+.shop__container {
+    padding: 0 15px;
+}
+
+.shop__offset-circle {
+    /* 円運動のためのコンテナ */
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.shop__offsetElementWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 0; // 上下の余裕を少し減らす
+}
+
+.shop__offsetElement--1 {
+    background-image: url("https://image.co-trip.jp/content/14renewal_images_l/559404/sectionImage_2_1_20220118212705481.JPG");
+    background-position: 0%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.shop__offsetElement--3 {
+    background-image: url(../img/kyoto_ongr_shop.webp);
+    background-position: 90% -5%;
+}
+.shop__offsetElement--2 {
+    background-image: url(../img/osaka_ongr_shop.webp);
+    background-position: -90% 10%;
+}
+.shop__offsetElement--4 {
+    background-image: url(../img/hokkaido_ongr_shop.webp);
+}
+
+.shop__offsetElement {
+    position: absolute;
+    left: 50%;
+    top: -10rem;
+    transform: translate(-50%, -50%);
+    min-width: 60rem;
+    max-width: 70rem;
+    min-height: 65rem;
+    max-height: 70rem;
+    width: 100%;
+    height: 100%;
+    // background: rgba(255,255,255,0.9);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px 16px 40px 16px;
+    // transition: box-shadow 0.3s, background 0.3s, transform 0.3s;
+    overflow: hidden;
+    z-index: vars.$z-index-6;
+    text-align: center;
+    transition: all 1s ease-in-out;
+
+    
+    h3 {
+        font-size: 16px;
+        font-weight: bold;
+        color: #fff;
+        z-index: vars.$z-index-6;
+        &:hover {
+        transform: translateY(10%);
+        }
+    }
+    
+    p {
+        font-size: 12px;
+        color: #fff;
+        line-height: 1.4;
+        z-index: vars.$z-index-6;
+        &:hover {
+            transform: translateY(10%);
+        }
+    }
+}
+// 控えめな海苔
+.shop___nori {
+    position: relative;
+    left: 0;
+    bottom: -4.5rem;
+    width: 25rem;
+    height: 95%;
+    background: #222;
+    opacity: 0.9;
+    transition: all 1s;
+    @include mix.tab {
+        height: 20%;
+        &.is-hover {
+            height: 100%;
+        }
+    }
+}
+

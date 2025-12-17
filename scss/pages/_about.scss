@@ -1,0 +1,243 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+// about section container
+.about__container {
+    overflow-x: hidden;
+    overflow-y: visible;
+    position: relative;
+}
+
+.about__title {
+    margin: 8rem auto 0;
+}
+
+// about_bg
+.about__inner-one {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+.about__inner-one-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: all 0.5s ease 0s;
+    z-index: -1;
+}
+.show .about__inner-one-bg {
+    opacity: 1;
+}
+.about__inner-one-bg._01 {
+    background-image: url("../img/kurogoma-onigiri.jpg");
+}
+.about__inner-one-bg._02 {
+    background-image: url("../img/wakame-onigiri.jpg");
+}
+.about__inner-one-bg._03 {
+    background-image: url("../img/eating-onigiri.jpg");
+}
+
+// 背景グラデーションオーバーレイ
+.about__inner-one-bg::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 20%,
+        rgba(255, 255, 255, 0.3) 40%,
+        rgba(255, 255, 255, 0.5) 60%,
+        rgba(255, 255, 255, 0.7) 80%,
+        rgba(255, 255, 255, 0.9) 90%,
+        rgba(255, 255, 255, 1) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+// おにぎり型変形アニメーション
+.onebox {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    opacity: 0;
+    transform: scale(0.8);
+    
+    @include mix.tab {
+        max-width: 1000px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}
+
+// ホバー時の変形アニメーション
+.onebox:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+// スクロール時の変形アニメーション（フェイドインと変形を同時に実行）
+.onebox.is-show {
+    animation: onigiriTransform 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+// 画像の傾きアニメーション
+.onebox.is-show .about__img {
+    animation: imageTilt 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+// 偶数番目のabout__innerの画像は反対側に傾く
+.about__inner:nth-child(even) .onebox.is-show .about__img {
+    animation: imageTiltEven 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes onigiriTransform {
+    0% {
+        opacity: 0;
+        border-radius: 12px;
+        transform: scale(0.8) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        border-radius: 40% 40% 40% 40% / 50% 50% 50% 50%;
+        transform: scale(1.1) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes imageTilt {
+    0% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(-3deg);
+    }
+    100% {
+        transform: rotate(-2deg);
+    }
+}
+
+@keyframes imageTiltEven {
+    0% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(3deg);
+    }
+    100% {
+        transform: rotate(2deg);
+    }
+}
+
+// 各カードの遅延アニメーション
+.about__inner:nth-child(1) .onebox {
+    animation-delay: 0s;
+}
+
+.about__inner:nth-child(2) .onebox {
+    animation-delay: 0.2s;
+}
+
+.about__inner:nth-child(3) .onebox {
+    animation-delay: 0.4s;
+}
+
+.about__img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    vertical-align: top;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    @include mix.tab {
+        height: 400px;
+    }
+    @include mix.pc {
+        height: 500px;
+    }
+}
+.about__img:hover {
+    transform: scale(1.02);
+}
+.about__text {
+    text-align: center;
+    margin: 0;
+    font-size: vars.$font-size-l;
+    line-height: 1.6;
+    color: vars.$font-base-color;
+    @include mix.tab {
+    padding-top: 50%;
+    transform: translateY(-10%);
+}
+}
+
+// 各セクションのスタイル
+.about__inner {
+    flex: 0 0 100vw; /* 各セクションの幅 */
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+// 背景フェードインのタイミング調整
+.about__inner:nth-child(1) .about__inner-one-bg {
+    animation: fadeInOut 3s ease-in-out infinite;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+}
+.about__inner:nth-child(2) .about__inner-one-bg {
+    animation: fadeInOut 3s ease-in-out infinite;
+    animation-timeline: view();
+    animation-range: entry 25% entry 75%;
+}
+.about__inner:nth-child(3) .about__inner-one-bg {
+    animation: fadeInOut 3s ease-in-out infinite;
+    animation-timeline: view();
+    animation-range: entry 50% entry 100%;
+}
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0;
+        filter: brightness(0.7) blur(2px);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1) blur(0px);
+    }
+}
+
+

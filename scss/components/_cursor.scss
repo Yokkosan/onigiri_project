@@ -1,0 +1,23 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+/* マウスストーカーのスタイル */
+.stalker {
+  background-image: url(../img/onigiri_icon.png);
+  background-size: cover;
+  height: 30px; /* 円の高さ */
+  left: -15px; /* widthの半分 */
+  opacity: 0; /* カーソルを画面内に入れるまでは透明 */
+  pointer-events: none; /* 直下のリンクをクリック可能にする */
+  position: fixed; /* スクロールしてもカーソルの位置で固定 */
+  top: -15px; /* widthの半分 */
+  transition: transform .3s ease-out; /* 遅れてついてくる時間 */
+  width: 30px; /* 円の幅 */
+  z-index: vars.$z-index-10; /* 一番上に来るように */
+  display: none;
+  @include mix.tab {
+    display: block;
+  }
+}

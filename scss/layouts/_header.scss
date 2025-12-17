@@ -1,0 +1,14 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+.header__logo {
+    max-width: vars.$logo-tab-sp-165;
+    width: 100%;
+    padding-top: vars.$pad15;
+    padding-left: vars.$pad15;
+    @include mix.pc {
+        max-width: vars.$logo-pc-190;
+    }
+}

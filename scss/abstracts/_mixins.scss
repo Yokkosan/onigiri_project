@@ -1,0 +1,19 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+
+@mixin pc {
+    @media (min-width: (vars.$pc)) {
+        @content;
+    }
+}
+@mixin tab {
+    @media (min-width: (vars.$tab)) {
+        @content;
+    }
+}
+@mixin sp {
+    @media (min-width: (vars.$sp)) {
+        @content;
+    }
+}

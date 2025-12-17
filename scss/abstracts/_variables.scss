@@ -1,0 +1,135 @@
+@charset "UTF-8";
+
+// 色の指定=============================================
+$primary-color : #eca077; //テーマカラー：薄藤色
+$base-color : #fff; //背景色
+$accent-color : #da1313; //アクセントカラー
+$font-base-color : #000; //文字の色
+// 色の指定=============================================
+
+
+// 文字サイズの指定=============================================
+$font-size-xx-s : .5rem;
+$font-size-x-s : .8rem;
+$font-size-s: 1rem;
+$font-size-base : 1.4rem;
+$font-size-l : 1.6rem;
+$font-size-x-l : 1.8rem;
+$font-size-xx-l : 2rem;
+$font-size-xxx-l : 2.5rem;
+$font-size-xxxx-l : 2.8rem;
+$font-size-spMv : clamp(3rem, 2.86vw, 4rem);
+$font-size-tabMv : clamp(5rem, 3.75vw, 8rem);
+$font-size-pcMv : clamp(8rem, 5vw, 12rem);
+// 文字サイズの指定=============================================
+
+
+// 文字の太さ=============================================
+$font-weight-600 : 600;
+$font-weight-800 : 800;
+$font-weight-900 : 900;
+// 文字の太さ=============================================
+
+
+// Googleフォントの指定=============================================
+@import url(https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Sans+JP&family=Kiwi+Maru&family=Noto+Sans+JP:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif+JP:wght@200..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap);
+
+$dotgothic-16 : "DotGothic16", sans-serif;
+// フォントの指定=============================================
+
+
+// 余白の指定=============================================
+// margin
+$mar0 : 0rem;
+$mar5 : .5rem;
+$mar10 : 1rem;
+$mar15 : 1.5rem;
+$mar20 : 2rem;
+$mar25 : 2.5rem;
+$mar30 : 3rem;
+$mar35 : 3.5rem;
+$mar40 : 4rem;
+$mar45 : 4.5rem;
+$mar50 : 5rem;
+$mar55 : 5.5rem;
+$mar60 : 6rem;
+$mar65 : 6.5rem;
+$mar70 : 7rem;
+$mar75 : 7.5rem;
+$mar80 : 8rem;
+$mar85 : 8.5rem;
+$mar90 : 9rem;
+$mar95 : 9.5rem;
+$mar100 : 10rem;
+$mar150 : 15rem;
+$mar200 : 20rem;
+$mar250 : 25rem;
+$mar300 : 30rem;
+$mar350 : 35rem;
+$mar400 : 40rem;
+$mar450 : 45rem;
+$mar500 : 50rem;
+
+// padding
+$pad0 : 0rem;
+$pad5 : .5rem;
+$pad10 : 1rem;
+$pad15 : 1.5rem;
+$pad20 : 2rem;
+$pad25 : 2.5rem;
+$pad30 : 3rem;
+$pad35 : 3.5rem;
+$pad40 : 4rem;
+$pad45 : 4.5rem;
+$pad50 : 5rem;
+$pad55 : 5.5rem;
+$pad60 : 6rem;
+$pad65 : 6.5rem;
+$pad70 : 7rem;
+$pad75 : 7.5rem;
+$pad80 : 8rem;
+$pad85 : 8.5rem;
+$pad90 : 9rem;
+$pad95 : 9.5rem;
+$pad100 : 10rem;
+$pad150 : 15rem;
+$pad200 : 20rem;
+$pad250 : 25rem;
+$pad300 : 30rem;
+$pad350 : 35rem;
+$pad400 : 40rem;
+$pad450 : 45rem;
+$pad500 : 50rem;
+// 余白の指定=============================================
+
+// z-index =============================================
+$z-index-1 : 1;
+$z-index-2 : 2;
+$z-index-3 : 3;
+$z-index-4 : 4;
+$z-index-5 : 5;
+$z-index-6 : 6;
+$z-index-7 : 7;
+$z-index-8 : 8;
+$z-index-9 : 9;
+$z-index-10 : 10;
+// z-index =============================================
+
+// ブレークポイント=============================================
+$pc: 1280px;
+$tab: 768px;
+$sp: 480px;
+
+$wrapper-width : 1200px;
+// ブレークポイント=============================================
+
+
+// 画像サイズ=============================================
+$logo-pc-190 : 190px;
+$logo-tab-sp-165 : 165px;
+// 画像サイズ=============================================
+
+// スマホとPCの表示切り替え=============================================
+$display-pc : none;
+$display-sp : block;
+// スマホとPCの表示切り替え=============================================

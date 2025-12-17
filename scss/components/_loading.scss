@@ -1,0 +1,45 @@
+@charset "UTF-8";
+
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: vars.$primary-color;
+    z-index: vars.$z-index-9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.loading__text {
+    font-size: vars.$font-size-xxx-l;
+    font-weight: vars.$font-weight-800;
+    letter-spacing: vars.$font-size-x-s;
+    color: vars.$base-color;
+    display: flex;
+}
+.loading__text-I {
+    padding-right: vars.$pad10;
+}
+.loading__text--line {
+    span {
+      animation: loading__text-line .7s infinite;
+      @for $i from 1 through 17 {
+        &:nth-child(#{$i+1}) {
+          animation-delay: #{$i*.1}s;
+        }
+      }
+    }
+  }
+  @keyframes loading__text-line {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+  }
